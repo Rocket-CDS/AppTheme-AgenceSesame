@@ -17,23 +17,17 @@
 
 @HtmlOf(openDiv)
     <div class="docswrapper">
-        [INJECT:appthemesystem,ArticleHeaderView.cshtml]       
-        @foreach (var articleRowData in articleData.GetRows())
-        {
-            <ul class="docs">
-                @if (!articleRowData.GetBool("genxml/checkbox/hiderow"))
+        [INJECT:appthemeshared,ArticleHeaderView.cshtml]
+        <ul class="docs">
+            @foreach (var documentData in articleRowData.GetDocs())
+            {
+                if (!documentData.Hidden)
                 {
-                    <li>
-                        @foreach (ArticleDoc documentData in articleRowData.GetDocs())
-                        {
-                            if (!documentData.Hidden)
-                            {
-                                <a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a>
-                            }
-                        }
-                    </li>
+                    <div>
+                        <a href="@(documentData.RelPath)" target="_blank">@documentData.Name</a>
+                    </div>
                 }
-            </ul>
-        }
+            }
+        </ul>
     </div>
 @HtmlOf(closeDiv)
