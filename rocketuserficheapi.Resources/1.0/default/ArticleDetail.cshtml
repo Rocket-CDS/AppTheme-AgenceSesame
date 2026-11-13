@@ -1,0 +1,122 @@
+﻿@inherits RocketUserFicheAPI.Components.RocketUserFicheAPITokens<Simplisity.SimplisityRazor>
+@using DNNrocketAPI.Components;
+@using RocketDirectoryAPI.Components;
+@using System.Globalization;
+@using Simplisity;
+
+@AssignDataModel(Model)
+@AddProcessDataResx(appTheme, true)
+<!--inject-->
+
+@using RocketUserFicheAPI.Components;
+
+@{
+  var userRoleArticles = RocketUserFicheUtils.GetUserRoleFiche(portalData.PortalId, UserUtils.GetCurrentUserId(),sessionParams.CultureCode);
+  var publicRoleArticles = RocketUserFicheUtils.GetPublicFiche(portalData.PortalId, sessionParams.CultureCode);
+  var userArticles = RocketUserFicheUtils.GetUserFiche(portalData.PortalId, UserUtils.GetCurrentUserId(), sessionParams.CultureCode);
+}
+<div class="articlewrapper">
+
+    <h1>User Fiche - User is attched to the fiche</h1>
+    @foreach (var articleData in userArticles)
+    {
+        if (!articleData.Hidden)
+        {
+
+        <div>@articleData.Name</div>
+
+        if (articleData.GetLinkList().Count() > 0) 
+        {
+        <div class="newspaper-link">
+            @foreach (var linkData in articleData.Getlinks())
+            {    
+                if (!linkData.Hidden)
+                {
+                    <div><a href="@(linkData.Url)" target="@(linkData.Target)">@linkData.Name</a></div>
+                }
+            }
+        </div>
+        }
+        if (articleData.GetDocList().Count() > 0) {
+        <div class="documents">
+            @foreach (ArticleDoc documentData in articleData.GetDocs())
+            {
+                if (!documentData.Hidden)
+                {
+                    <div><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
+                }
+            }
+        </div>
+        }
+        }
+
+
+    }
+
+    <h2>Public Fiche - no users or roles in the fiche</h2>
+    @foreach (var articleData in publicRoleArticles)
+    {
+        <div>@articleData.Name</div>
+
+        if (articleData.GetLinkList().Count() > 0) 
+        {
+        <div class="newspaper-link">
+            @foreach (var linkData in articleData.Getlinks())
+            {    
+                if (!linkData.Hidden)
+                {
+                    <div><a href="@(linkData.Url)" target="@(linkData.Target)">@linkData.Name</a></div>
+                }
+            }
+        </div>
+        }
+        if (articleData.GetDocList().Count() > 0) {
+        <div class="documents">
+            @foreach (ArticleDoc documentData in articleData.GetDocs())
+            {
+                if (!documentData.Hidden)
+                {
+                    <div><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
+                }
+            }
+        </div>
+        }
+
+    }
+
+
+    <h2>User Role Fiche - users that have a role in the fiche</h2>
+    @foreach (var articleData in userRoleArticles)
+    {
+        <div>@articleData.Name</div>
+
+        if (articleData.GetLinkList().Count() > 0) 
+        {
+        <div class="newspaper-link">
+            @foreach (var linkData in articleData.Getlinks())
+            {    
+                if (!linkData.Hidden)
+                {
+                    <div><a href="@(linkData.Url)" target="@(linkData.Target)">@linkData.Name</a></div>
+                }
+            }
+        </div>
+        }
+        if (articleData.GetDocList().Count() > 0) {
+        <div class="documents">
+            @foreach (ArticleDoc documentData in articleData.GetDocs())
+            {
+                if (!documentData.Hidden)
+                {
+                    <div><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
+                }
+            }
+        </div>
+        }
+
+    }
+
+
+</div>
+
+
