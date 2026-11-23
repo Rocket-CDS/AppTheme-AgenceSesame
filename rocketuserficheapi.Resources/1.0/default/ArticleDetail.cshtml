@@ -17,14 +17,14 @@
 }
 <div class="articlewrapper">
 
-    <h1>User Fiche - User is attched to the fiche</h1>
     @foreach (var articleData in userArticles)
     {
         if (!articleData.Hidden)
         {
-
-        <div>@articleData.Name</div>
-
+        <h3>@articleData.Name</h3>
+        <p>@articleData.Summary</p>
+        @HtmlOf(articleData.Info.GetXmlProperty("genxml/lang/genxml/textbox/richtext"))
+        <h4>Vos documents</h4>
         if (articleData.GetLinkList().Count() > 0) 
         {
         <div class="newspaper-link">
@@ -43,21 +43,18 @@
             {
                 if (!documentData.Hidden)
                 {
-                    <div><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
+                    var extension = System.IO.Path.GetExtension(documentData.RelPath).TrimStart('.');
+                    <div class="@extension.ToLowerInvariant()"><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
                 }
             }
         </div>
         }
         }
-
-
     }
 
-    <h2>Public Fiche - no users or roles in the fiche</h2>
+    <hr />
     @foreach (var articleData in publicRoleArticles)
     {
-        <div>@articleData.Name</div>
-
         if (articleData.GetLinkList().Count() > 0) 
         {
         <div class="newspaper-link">
@@ -76,20 +73,18 @@
             {
                 if (!documentData.Hidden)
                 {
-                    <div><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
+                    var extension = System.IO.Path.GetExtension(documentData.RelPath).TrimStart('.');
+                    <div class="@extension.ToLowerInvariant()"><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a><span class="note">@documentData.Info.GetXmlProperty("genxml/lang/genxml/textbox/notearticledoc")</span></div>
                 }
             }
         </div>
         }
-
+        <div class="note">@articleData.Summary</div>
     }
 
-
-    <h2>User Role Fiche - users that have a role in the fiche</h2>
+    <hr />
     @foreach (var articleData in userRoleArticles)
     {
-        <div>@articleData.Name</div>
-
         if (articleData.GetLinkList().Count() > 0) 
         {
         <div class="newspaper-link">
@@ -108,15 +103,13 @@
             {
                 if (!documentData.Hidden)
                 {
-                    <div><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
+                    var extension = System.IO.Path.GetExtension(documentData.RelPath).TrimStart('.');
+                    <div class="@extension.ToLowerInvariant()"><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
                 }
             }
+
         </div>
         }
-
     }
 
-
 </div>
-
-

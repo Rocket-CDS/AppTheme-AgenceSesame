@@ -1,0 +1,89 @@
+﻿@inherits RocketDirectoryAPI.Components.RocketDirectoryAPITokens<Simplisity.SimplisityRazor>
+@using DNNrocketAPI.Components;
+@using RocketDirectoryAPI.Components;
+@AssignDataModel(Model)
+<!--inject-->
+@{
+    var articledocumentsLP = 1;
+}
+<div class="w3-row documentlistdatasection">
+
+    <div class="w3-bar-block">
+        <div class="w3-button w3-padding-small  w3-border" onclick="$('#articledocumentselect').show();">@ButtonIcon(ButtonTypes.add)&nbsp;@ResourceKey("DNNrocket.docs")</div>
+        <div class="w3-button w3-pale-yellow w3-padding-small simplisity_itemundo" s-recylebin="documentlistbin" s-return="#documentlistdata" s-removelist=".documentlist" style="display: none;">@ButtonIcon(ButtonTypes.undo)</div>
+    </div>
+
+    <ul id="documentlistdata" class="w3-ul">
+
+        @foreach (var docInfo in articleData.GetDocList())
+        {
+            <li class="documentlist w3-display-container w3-padding w3-border-0" style="list-style-type: none;">
+                @SortableListIndex(docInfo, articledocumentsLP)
+
+                <div class="w3-display-container w3-card">
+                    <span onclick="" class="w3-button w3-display-topright simplisity_removelistitem" s-removelist=".documentlist" s-recylebin="documentlistbin">
+                        @ButtonIcon(ButtonTypes.remove)
+                    </span>
+                    <div class="w3-row">
+                        <div class="w3-col m9 w3-padding">
+                                @HiddenField(docInfo, "genxml/hidden/documentpatharticledoc", "", "", false, articledocumentsLP)
+                                @HiddenField(docInfo, "genxml/hidden/dockey", "", "", false, articledocumentsLP)
+                                @HiddenField(docInfo, "genxml/hidden/fileextensionarticledoc", "", "", false, articledocumentsLP)
+                            <label>@ResourceKey("DNNrocket.name")</label>&nbsp;@EditFlag(sessionParams)&nbsp;
+                            @if (portalContent.GenerateLinkImages && docInfo.GetXmlProperty("genxml/hidden/fileextensionarticledoc").ToLower() == ".pdf")
+                            {
+                                <span class="material-icons simplisity_confirmclick w3-text-theme" title="@ResourceKey("RC.generateimage")" s-confirm="@ResourceKey("RC.generateimage")?" s-cmd="articleadmin_generatedocimage" s-post="#articledatasection" s-list=".@articleData.ReviewListName,.@articleData.ModelListName,.@articleData.ImageListName,.@articleData.DocumentListName,.@articleData.LinkListName" s-fields='{"articleid":"@articleData.ArticleId","docidx":"@articledocumentsLP"}' style="cursor: pointer;">
+                                    mms
+                                </span>
+                            }
+                            @TextBox(docInfo, "genxml/lang/genxml/textbox/namearticledoc", " class='w3-input w3-border' ", "", false, articledocumentsLP)
+                            <label class="">@ResourceKey("DNNrocket.document")</label>
+                            @TextBox(docInfo, "genxml/textbox/documentnamearticledoc", " class='w3-input w3-border w3-light-grey' disabled ", "", false, articledocumentsLP)
+                            <label>Note</label>&nbsp;@EditFlag(sessionParams)&nbsp;
+                            @TextBox(docInfo, "genxml/lang/genxml/textbox/notearticledoc", " class='w3-input w3-border' ", "", false, articledocumentsLP)
+                            </div>
+                        <div class="w3-col m3 w3-padding">
+                            @CheckBox(docInfo, "genxml/lang/genxml/checkbox/documenthiddenarticledoc", "&nbsp;" + EditFlag(sessionParams) + "&nbsp;" + ResourceKey("DNNrocket.hidden").ToString(), "class='w3-check w3-margin-top'", false, false, articledocumentsLP)
+                        </div>
+                    </div>
+                    @if (portalContent.DownloadCount)
+                    {
+                        var docKey = docInfo.GetXmlProperty("genxml/hidden/dockey");
+                        var docCountData = articleData.DocumentDownloadData(docKey);
+                        var docCount = docCountData.GetXmlPropertyInt("genxml/data/totaldownloads");
+
+                        <div class="documentdownloadcount w3-container w3-border-top w3-light-grey">
+                            <div class="w3-row w3-padding-small">
+                                <div class="w3-col m9 w3-padding-small">
+                                    <span class="w3-tag w3-green w3-round">
+                                        <i class="material-icons w3-tiny">cloud_download</i>&nbsp;
+                                        <strong>@docCount.ToString()</strong>
+                                    </span>
+                                </div>
+                                <div class="w3-col m3">
+                                    <span class="w3-button w3-blue w3-round w3-tiny w3-padding-small simplisity_click" s-cmd="articleadmin_documentdownloadlist" s-return="#articleeditcontent" @SFields("dockey", docKey, "articleid", articleData.ArticleId.ToString())>
+                                        @ButtonIconText(ButtonTypes.history)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+
+            </li>
+            articledocumentsLP += 1;
+        }
+    </ul>
+
+</div>
+
+[INJECT:appthemedirectory,ArticleDocumentSelect.cshtml]
+
+<script>
+    $(document).ready(function () {
+        $("#documentlistdata").sortable();
+        $("#documentlistdata").disableSelection();
+    });
+
+</script>

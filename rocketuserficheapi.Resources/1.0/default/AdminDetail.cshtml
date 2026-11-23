@@ -33,13 +33,13 @@
 
         <div id="articledatasection" class="">
             <div class='w3-row'>
-                <div class="w3-twothird w3-padding-small">
-                    [INJECT:appthemesystem,AdminGeneralBlock.cshtml]
-                </div>
-                <div class="w3-third w3-padding-small">
-                    [INJECT:appthemesystem,ArticleUserEmailBlock.cshtml]
+                <div class="w3-half w3-padding-small">
+                    <div class="w3-margin-bottom">[INJECT:appthemesystem,AdminGeneralBlock.cshtml]</div>
                     [INJECT:appthemesystem,ArticleUserRoleBlock.cshtml]
-                    [INJECT:appthemedirectory,ArticleDocumentsBlock.cshtml]
+                </div>
+                <div class="w3-half w3-padding-small">
+                    [INJECT:appthemesystem,ArticleUserEmailBlock.cshtml]
+                    [INJECT:apptheme,ArticleDocumentsBlock.cshtml]
                     [INJECT:appthemedirectory,ArticleLinksBlock.cshtml]
                </div>
             </div>
