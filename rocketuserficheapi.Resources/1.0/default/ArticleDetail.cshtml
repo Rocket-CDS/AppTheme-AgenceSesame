@@ -17,13 +17,13 @@
 }
 <div class="articlewrapper">
 
+    <div class="section-user">
     @foreach (var articleData in userArticles)
     {
         if (!articleData.Hidden)
         {
         <h3>@articleData.Name</h3>
-        <p>@articleData.Summary</p>
-        @HtmlOf(articleData.Info.GetXmlProperty("genxml/lang/genxml/textbox/richtext"))
+        @HtmlOf(articleData.Info.GetXmlProperty("genxml/lang/genxml/textbox/articlerichtext"))
         <h4>Vos documents</h4>
         if (articleData.GetLinkList().Count() > 0) 
         {
@@ -44,15 +44,18 @@
                 if (!documentData.Hidden)
                 {
                     var extension = System.IO.Path.GetExtension(documentData.RelPath).TrimStart('.');
-                    <div class="@extension.ToLowerInvariant()"><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
+                    <div class="@extension.ToLowerInvariant()"><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a><span class="note">@documentData.Info.GetXmlProperty("genxml/lang/genxml/textbox/notearticledoc")</span></div>
                 }
             }
         </div>
         }
         }
     }
+    </div>
 
     <hr />
+
+    <div class="section-public">
     @foreach (var articleData in publicRoleArticles)
     {
         if (articleData.GetLinkList().Count() > 0) 
@@ -79,10 +82,12 @@
             }
         </div>
         }
-        <div class="note">@articleData.Summary</div>
     }
+    </div>
 
     <hr />
+
+    <div class="section-roles">
     @foreach (var articleData in userRoleArticles)
     {
         if (articleData.GetLinkList().Count() > 0) 
@@ -104,12 +109,12 @@
                 if (!documentData.Hidden)
                 {
                     var extension = System.IO.Path.GetExtension(documentData.RelPath).TrimStart('.');
-                    <div class="@extension.ToLowerInvariant()"><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a></div>
+                    <div class="@extension.ToLowerInvariant()"><a href="@(documentData.RelPath)" target="_blank" >@documentData.Name</a><span class="note">@documentData.Info.GetXmlProperty("genxml/lang/genxml/textbox/notearticledoc")</span></div>
                 }
             }
-
         </div>
         }
     }
+    </div>
 
 </div>
