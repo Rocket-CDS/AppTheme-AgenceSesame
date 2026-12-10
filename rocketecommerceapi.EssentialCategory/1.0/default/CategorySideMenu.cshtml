@@ -23,7 +23,7 @@
 <h3 style="margin-top:30px;">@ResourceKey("RE.categories", sessionParams.CultureCode)</h3>
 
 <div class="categorytree w3-bar-block w3-light-grey w3-mobile w3-margin-top">
-    <a href="@DNNrocketUtils.NavigateURL(moduleSettings.ListPageTabId())" catid="0" onclick="$('.simplisity_loader').show();" class="w3-bar-item w3-button w3-dark-grey">
+    <a href="@DNNrocketUtils.NavigateURL(moduleSettings.ListPageTabId())" catid="0" class="w3-bar-item w3-button w3-dark-grey">
         @ResourceKey("RE.allproducts")
     </a>
     @foreach (var categoryData in categoryDataList.GetCategoryTree())
@@ -43,7 +43,7 @@
         }
         var productListUrl = categoryData.CategoryUrl(moduleSettings);
 <div class="@selectedcolor @toplevelclass">
-    <a href="@productListUrl" class="categoryitem" onclick="$('.simplisity_loader').show();" catid="@categoryData.CategoryId">
+    <a href="@productListUrl" class="categoryitem" catid="@categoryData.CategoryId">
         @if (categoryData.Level > 0)
         {
         <span class="material-icons">
