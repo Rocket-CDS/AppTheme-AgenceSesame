@@ -28,13 +28,13 @@
                 if (l.Count == 0)
                 {
                     <div class="catlevel1 @selectedCat">
-                        <a href="@ListUrl(moduleData.ListPageTabId(), catData)" class="categoryitem" onclick="$('.simplisity_loader').show();">@catData.Name (@catData.GetArticles().RecordCount)</a>
+                        <a href="@ListUrl(moduleData.ListPageTabId(), catData)" class="categoryitem">@catData.Name (@catData.GetArticles().RecordCount)</a>
                     </div>
                 }
                 else
                 {
                     <div class="catlevel1 @selectedCat">
-                        <a href="@ListUrl(moduleData.ListPageTabId(), catData)" class="categoryitem" onclick="$('.simplisity_loader').show();">@catData.Name (@catData.GetArticles().RecordCount)</a>
+                        <a href="@ListUrl(moduleData.ListPageTabId(), catData)" class="categoryitem">@catData.Name (@catData.GetArticles().RecordCount)</a>
                     </div>
                     foreach (var child in l)
                     {
@@ -44,7 +44,7 @@
                             selectedCat = "catselected";
                         }
                         <div class="@selectedCat">
-                            <a href="@ListUrl(moduleData.ListPageTabId(), child)" class="categoryitem" onclick="$('.simplisity_loader').show();"><span class="material-icons">chevron_right</span>@child.Name (@child.GetArticles().RecordCount)</a>
+                            <a href="@ListUrl(moduleData.ListPageTabId(), child)" class="categoryitem"><span class="material-icons">chevron_right</span>@child.Name (@child.GetArticles().RecordCount)</a>
                         </div>
                     }
                 }
